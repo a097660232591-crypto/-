@@ -1,3 +1,9 @@
+medical-data-analysis/
+│
+├─ medical_data.csv
+├─ analysis.py
+└─ README.md
+
 # 醫療資料基礎分析練習
 
 ## 專案簡介
