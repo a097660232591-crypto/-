@@ -19,7 +19,7 @@ OUT = Path("outputs")
 FIG = Path("figures")
 XLSX = OUT / "RQ2_results.xlsx"
 
-FONT = "Arial"
+FONT = "Microsoft JhengHei"  # 微軟正黑體（Windows 內建繁體中文字型；Mac 上 Excel 會自動替代）
 F_BASE = Font(name=FONT, size=10)
 F_HEAD = Font(name=FONT, size=10, bold=True, color="FFFFFF")
 F_TITLE = Font(name=FONT, size=14, bold=True)
