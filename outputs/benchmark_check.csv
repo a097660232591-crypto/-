@@ -1,0 +1,18 @@
+﻿項目,核對基準,實際,一致
+資料筆數,800,800,True
+Form_ID 重複數,0,0,True
+圖鑑編號數,721,721,True
+Legendary 筆數,65,65,True
+Type 2 == 'N/A' 筆數,386,386,True
+Total ≠ 六項加總 筆數,0,0,True
+岩石 平均 SI,0.374,0.374,True
+鋼 平均 SI,0.367,0.367,True
+地面 平均 SI,0.322,0.322,True
+蟲 平均 SI,0.315,0.315,True
+毒 平均 SI,0.193,0.193,True
+飛行 平均 SI,0.19,0.19,True
+飛行 n,4,4,True
+鋼 中位數 SI,0.372,0.372,True
+岩石 中位數 SI,0.336,0.336,True
+SI 最高個體,Shuckle,Shuckle,True
+SI 最高值,1.226,1.226,True

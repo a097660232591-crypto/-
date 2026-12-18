@@ -1,0 +1,145 @@
+﻿Form_ID,#,Name,Form,Type 1,Type 2,Total
+0003-01,3,Venusaur,Base,Grass,Poison,525
+0003-02,3,Venusaur,Mega Venusaur,Grass,Poison,625
+0006-01,6,Charizard,Base,Fire,Flying,534
+0006-02,6,Charizard,Mega Charizard X,Fire,Dragon,634
+0006-03,6,Charizard,Mega Charizard Y,Fire,Flying,634
+0009-01,9,Blastoise,Base,Water,N/A,530
+0009-02,9,Blastoise,Mega Blastoise,Water,N/A,630
+0015-01,15,Beedrill,Base,Bug,Poison,395
+0015-02,15,Beedrill,Mega Beedrill,Bug,Poison,495
+0018-01,18,Pidgeot,Base,Normal,Flying,479
+0018-02,18,Pidgeot,Mega Pidgeot,Normal,Flying,579
+0065-01,65,Alakazam,Base,Psychic,N/A,500
+0065-02,65,Alakazam,Mega Alakazam,Psychic,N/A,590
+0080-01,80,Slowbro,Base,Water,Psychic,490
+0080-02,80,Slowbro,Mega Slowbro,Water,Psychic,590
+0094-01,94,Gengar,Base,Ghost,Poison,500
+0094-02,94,Gengar,Mega Gengar,Ghost,Poison,600
+0115-01,115,Kangaskhan,Base,Normal,N/A,490
+0115-02,115,Kangaskhan,Mega Kangaskhan,Normal,N/A,590
+0127-01,127,Pinsir,Base,Bug,N/A,500
+0127-02,127,Pinsir,Mega Pinsir,Bug,Flying,600
+0130-01,130,Gyarados,Base,Water,Flying,540
+0130-02,130,Gyarados,Mega Gyarados,Water,Dark,640
+0142-01,142,Aerodactyl,Base,Rock,Flying,515
+0142-02,142,Aerodactyl,Mega Aerodactyl,Rock,Flying,615
+0150-01,150,Mewtwo,Base,Psychic,N/A,680
+0150-02,150,Mewtwo,Mega Mewtwo X,Psychic,Fighting,780
+0150-03,150,Mewtwo,Mega Mewtwo Y,Psychic,N/A,780
+0181-01,181,Ampharos,Base,Electric,N/A,510
+0181-02,181,Ampharos,Mega Ampharos,Electric,Dragon,610
+0208-01,208,Steelix,Base,Steel,Ground,510
+0208-02,208,Steelix,Mega Steelix,Steel,Ground,610
+0212-01,212,Scizor,Base,Bug,Steel,500
+0212-02,212,Scizor,Mega Scizor,Bug,Steel,600
+0214-01,214,Heracross,Base,Bug,Fighting,500
+0214-02,214,Heracross,Mega Heracross,Bug,Fighting,600
+0229-01,229,Houndoom,Base,Dark,Fire,500
+0229-02,229,Houndoom,Mega Houndoom,Dark,Fire,600
+0248-01,248,Tyranitar,Base,Rock,Dark,600
+0248-02,248,Tyranitar,Mega Tyranitar,Rock,Dark,700
+0254-01,254,Sceptile,Base,Grass,N/A,530
+0254-02,254,Sceptile,Mega Sceptile,Grass,Dragon,630
+0257-01,257,Blaziken,Base,Fire,Fighting,530
+0257-02,257,Blaziken,Mega Blaziken,Fire,Fighting,630
+0260-01,260,Swampert,Base,Water,Ground,535
+0260-02,260,Swampert,Mega Swampert,Water,Ground,635
+0282-01,282,Gardevoir,Base,Psychic,Fairy,518
+0282-02,282,Gardevoir,Mega Gardevoir,Psychic,Fairy,618
+0302-01,302,Sableye,Base,Dark,Ghost,380
+0302-02,302,Sableye,Mega Sableye,Dark,Ghost,480
+0303-01,303,Mawile,Base,Steel,Fairy,380
+0303-02,303,Mawile,Mega Mawile,Steel,Fairy,480
+0306-01,306,Aggron,Base,Steel,Rock,530
+0306-02,306,Aggron,Mega Aggron,Steel,N/A,630
+0308-01,308,Medicham,Base,Fighting,Psychic,410
+0308-02,308,Medicham,Mega Medicham,Fighting,Psychic,510
+0310-01,310,Manectric,Base,Electric,N/A,475
+0310-02,310,Manectric,Mega Manectric,Electric,N/A,575
+0319-01,319,Sharpedo,Base,Water,Dark,460
+0319-02,319,Sharpedo,Mega Sharpedo,Water,Dark,560
+0323-01,323,Camerupt,Base,Fire,Ground,460
+0323-02,323,Camerupt,Mega Camerupt,Fire,Ground,560
+0334-01,334,Altaria,Base,Dragon,Flying,490
+0334-02,334,Altaria,Mega Altaria,Dragon,Fairy,590
+0354-01,354,Banette,Base,Ghost,N/A,455
+0354-02,354,Banette,Mega Banette,Ghost,N/A,555
+0359-01,359,Absol,Base,Dark,N/A,465
+0359-02,359,Absol,Mega Absol,Dark,N/A,565
+0362-01,362,Glalie,Base,Ice,N/A,480
+0362-02,362,Glalie,Mega Glalie,Ice,N/A,580
+0373-01,373,Salamence,Base,Dragon,Flying,600
+0373-02,373,Salamence,Mega Salamence,Dragon,Flying,700
+0376-01,376,Metagross,Base,Steel,Psychic,600
+0376-02,376,Metagross,Mega Metagross,Steel,Psychic,700
+0380-01,380,Latias,Base,Dragon,Psychic,600
+0380-02,380,Latias,Mega Latias,Dragon,Psychic,700
+0381-01,381,Latios,Base,Dragon,Psychic,600
+0381-02,381,Latios,Mega Latios,Dragon,Psychic,700
+0382-01,382,Kyogre,Base,Water,N/A,670
+0382-02,382,Kyogre,Primal Kyogre,Water,N/A,770
+0383-01,383,Groudon,Base,Ground,N/A,670
+0383-02,383,Groudon,Primal Groudon,Ground,Fire,770
+0384-01,384,Rayquaza,Base,Dragon,Flying,680
+0384-02,384,Rayquaza,Mega Rayquaza,Dragon,Flying,780
+0386-01,386,Deoxys,Normal Forme,Psychic,N/A,600
+0386-02,386,Deoxys,Attack Forme,Psychic,N/A,600
+0386-03,386,Deoxys,Defense Forme,Psychic,N/A,600
+0386-04,386,Deoxys,Speed Forme,Psychic,N/A,600
+0413-01,413,Wormadam,Plant Cloak,Bug,Grass,424
+0413-02,413,Wormadam,Sandy Cloak,Bug,Ground,424
+0413-03,413,Wormadam,Trash Cloak,Bug,Steel,424
+0428-01,428,Lopunny,Base,Normal,N/A,480
+0428-02,428,Lopunny,Mega Lopunny,Normal,Fighting,580
+0445-01,445,Garchomp,Base,Dragon,Ground,600
+0445-02,445,Garchomp,Mega Garchomp,Dragon,Ground,700
+0448-01,448,Lucario,Base,Fighting,Steel,525
+0448-02,448,Lucario,Mega Lucario,Fighting,Steel,625
+0460-01,460,Abomasnow,Base,Grass,Ice,494
+0460-02,460,Abomasnow,Mega Abomasnow,Grass,Ice,594
+0475-01,475,Gallade,Base,Psychic,Fighting,518
+0475-02,475,Gallade,Mega Gallade,Psychic,Fighting,618
+0479-01,479,Rotom,Base,Electric,Ghost,440
+0479-02,479,Rotom,Heat Rotom,Electric,Fire,520
+0479-03,479,Rotom,Wash Rotom,Electric,Water,520
+0479-04,479,Rotom,Frost Rotom,Electric,Ice,520
+0479-05,479,Rotom,Fan Rotom,Electric,Flying,520
+0479-06,479,Rotom,Mow Rotom,Electric,Grass,520
+0487-01,487,Giratina,Altered Forme,Ghost,Dragon,680
+0487-02,487,Giratina,Origin Forme,Ghost,Dragon,680
+0492-01,492,Shaymin,Land Forme,Grass,N/A,600
+0492-02,492,Shaymin,Sky Forme,Grass,Flying,600
+0531-01,531,Audino,Base,Normal,N/A,445
+0531-02,531,Audino,Mega Audino,Normal,Fairy,545
+0555-01,555,Darmanitan,Standard Mode,Fire,N/A,480
+0555-02,555,Darmanitan,Zen Mode,Fire,Psychic,540
+0641-01,641,Tornadus,Incarnate Forme,Flying,N/A,580
+0641-02,641,Tornadus,Therian Forme,Flying,N/A,580
+0642-01,642,Thundurus,Incarnate Forme,Electric,Flying,580
+0642-02,642,Thundurus,Therian Forme,Electric,Flying,580
+0645-01,645,Landorus,Incarnate Forme,Ground,Flying,600
+0645-02,645,Landorus,Therian Forme,Ground,Flying,600
+0646-01,646,Kyurem,Base,Dragon,Ice,660
+0646-02,646,Kyurem,Black Kyurem,Dragon,Ice,700
+0646-03,646,Kyurem,White Kyurem,Dragon,Ice,700
+0647-01,647,Keldeo,Ordinary Forme,Water,Fighting,580
+0647-02,647,Keldeo,Resolute Forme,Water,Fighting,580
+0648-01,648,Meloetta,Aria Forme,Normal,Psychic,600
+0648-02,648,Meloetta,Pirouette Forme,Normal,Fighting,600
+0678-01,678,Meowstic,Male,Psychic,N/A,466
+0678-02,678,Meowstic,Female,Psychic,N/A,466
+0681-01,681,Aegislash,Blade Forme,Steel,Ghost,520
+0681-02,681,Aegislash,Shield Forme,Steel,Ghost,520
+0710-01,710,Pumpkaboo,Average Size,Ghost,Grass,335
+0710-02,710,Pumpkaboo,Small Size,Ghost,Grass,335
+0710-03,710,Pumpkaboo,Large Size,Ghost,Grass,335
+0710-04,710,Pumpkaboo,Super Size,Ghost,Grass,335
+0711-01,711,Gourgeist,Average Size,Ghost,Grass,494
+0711-02,711,Gourgeist,Small Size,Ghost,Grass,494
+0711-03,711,Gourgeist,Large Size,Ghost,Grass,494
+0711-04,711,Gourgeist,Super Size,Ghost,Grass,494
+0719-01,719,Diancie,Base,Rock,Fairy,600
+0719-02,719,Diancie,Mega Diancie,Rock,Fairy,700
+0720-01,720,Hoopa,Hoopa Confined,Psychic,Ghost,600
+0720-02,720,Hoopa,Hoopa Unbound,Psychic,Dark,680

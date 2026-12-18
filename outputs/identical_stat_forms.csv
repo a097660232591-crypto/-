@@ -1,0 +1,10 @@
+﻿Form_ID,#,Name,Form,Type 1,Type 2,HP,Attack,Defense,Sp. Atk,Sp. Def,Speed
+0479-02,479,Rotom,Heat Rotom,Electric,Fire,50,65,107,105,107,86
+0479-03,479,Rotom,Wash Rotom,Electric,Water,50,65,107,105,107,86
+0479-04,479,Rotom,Frost Rotom,Electric,Ice,50,65,107,105,107,86
+0479-05,479,Rotom,Fan Rotom,Electric,Flying,50,65,107,105,107,86
+0479-06,479,Rotom,Mow Rotom,Electric,Grass,50,65,107,105,107,86
+0647-01,647,Keldeo,Ordinary Forme,Water,Fighting,91,72,90,129,90,108
+0647-02,647,Keldeo,Resolute Forme,Water,Fighting,91,72,90,129,90,108
+0678-01,678,Meowstic,Male,Psychic,N/A,74,48,76,83,81,104
+0678-02,678,Meowstic,Female,Psychic,N/A,74,48,76,83,81,104
