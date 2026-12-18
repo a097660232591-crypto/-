@@ -217,7 +217,7 @@ md(r"""
 
 分別檢查：`Form_ID` 重複、整列完全重複、`#`（圖鑑編號）重複。
 
-**分析單位是「形態列」（一列＝一個形態），不依 `#` 去重。** 下方列出所有 `#` 重複的組別（含 `Form` 欄位）供人工確認，並另外標記「同一個 `#` 底下六項能力完全相同」的形態（只標記，不刪除）。
+**分析單位是「形態列」（一列＝一個形態），不依 `#` 去重。** 下方列出所有 `#` 重複的組別（含 `Form` 欄位）供人工確認，並另外標記「同一個 `#` 底下六項能力完全相同」的形態。**組內決定：這些形態不合併**，只標記、不刪除。
 """)
 
 code(r"""
@@ -243,7 +243,7 @@ identical = df[df["same_stats_in_dex"]].sort_values(["#", "Form_ID"])
 print(f"同一 # 下六項能力完全相同的形態：{identical['#'].nunique()} 組、{len(identical)} 列（只標記，不刪除）")
 identical[["Form_ID", "#", "Name", "Form", "Type 1", "Type 2"] + STATS].to_csv(OUT / "identical_stat_forms.csv", index=False, encoding="utf-8-sig")
 display(identical[["Form_ID", "#", "Name", "Form", "Type 1", "Type 2"] + STATS])
-log_step("標記同編號能力相同形態", len(df), len(df), f"{len(identical)} 列加上 same_stats_in_dex 旗標，未合併")
+log_step("標記同編號能力相同形態", len(df), len(df), f"{len(identical)} 列加上 same_stats_in_dex 旗標；組內決定不合併")
 """)
 
 md(r"""
@@ -918,7 +918,7 @@ md(r"""
 |---|---|---|---|---|---|
 | D1 | `Type 2` 的 `"N/A"` 讀取方式 | 用預設 `read_csv()` 與 `keep_default_na=False` 各讀一次，比較 NaN 與 `"N/A"` 筆數 | 第 2.1 節表格：預設讀法 NaN=386、`"N/A"`=0；`keep_default_na=False` NaN=0、`"N/A"`=386 | 預設讀法會把「單屬性」變成缺失值 | 全本一律用 `keep_default_na=False`，並以 `Type 2 == "N/A"` 判斷單屬性 |
 | D2 | `#` 重複是否代表不同形態 | 列出所有 `#` 重複組別及其 `Form`、能力值；同時確認 `Form_ID` 無重複、無整列重複 | 第 2.4 節：Form_ID 重複 0、整列重複 0、721 個編號；重複組如 #3 妙蛙花 Base/Mega、#386 代歐奇希斯四種形態（證據 C） | 同一 `#` 的各列 `Form` 不同、能力值多半也不同 | 分析單位維持「形態列」，不依 `#` 去重 |
-| D3 | 六項能力完全相同的形態是否合併 | 以 `(#, 六項能力)` 找重複並列出 | 第 2.4 節第二格與 `outputs/identical_stat_forms.csv`：共 3 組 9 列：洛托姆家電形態（#479，Heat/Wash/Frost/Fan/Mow）、凱路迪歐 Ordinary/Resolute（#647）、超能妙喵公母（#678） | 能力相同但 `Form` 不同，部分屬性（Type 2）也不同 | **只標記** `same_stats_in_dex`，不合併；是否合併**待組內確認**（合併會改變各屬性的 n） |
+| D3 | 六項能力完全相同的形態是否合併 | 以 `(#, 六項能力)` 找重複並列出 | 第 2.4 節第二格與 `outputs/identical_stat_forms.csv`：共 3 組 9 列：洛托姆家電形態（#479，Heat/Wash/Frost/Fan/Mow）、凱路迪歐 Ordinary/Resolute（#647）、超能妙喵公母（#678） | 能力相同但 `Form` 不同，部分屬性（Type 2）也不同 | **組內決定：不合併**。各形態的 `Form` 不同，且洛托姆家電形態的 Type 2 各不相同，合併會遺失屬性資訊並改變各屬性的 n；只以 `same_stats_in_dex` 旗標標記，維持「一列＝一個形態」的分析單位 |
 
 #### （二）程式與計算
 
@@ -987,7 +987,7 @@ md(r"""
 
 - 原始資料取得日期（開頭表格「____」）。
 - ~~特殊形態定義~~：已決定先採用規則 (a) Mega/Primal（50 筆）；規則 (b) 保留為對照 S3b。
-- 六項能力完全相同的形態（洛托姆家電形態、超能妙喵公母等）是否合併。
+- ~~六項能力完全相同的形態是否合併~~：已決定**不合併**，只保留 `same_stats_in_dex` 旗標。
 - 屬性相剋候選補充資料的來源、用途與授權。
 - 8.4「AI 使用說明」由組員自行填寫。
 """)
