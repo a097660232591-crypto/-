@@ -262,12 +262,12 @@ log_step("Total 加總檢查", len(df), len(df), f"不一致 {len(anomaly)} 筆�
 """)
 
 md(r"""
-### 2.6 特殊形態旗標 `is_special_form`（**定義待組內確認**）
+### 2.6 特殊形態旗標 `is_special_form`（**組內決定：先採用規則 (a)**）
 
-先提供兩種候選規則，兩種都算：
+`is_special_form` 目前**採用規則 (a)**。規則 (b) 仍保留計算，作為對照（S3b）：
 
-- **規則 (a)**：`Form` 含 `"Mega"` 或 `"Primal"`（Mega 進化與原始回歸）。
-- **規則 (b)**：`Form != "Base"`。
+- **規則 (a)（採用）**：`Form` 含 `"Mega"` 或 `"Primal"`（Mega 進化與原始回歸）→ `is_special_form`。
+- **規則 (b)（僅供對照）**：`Form != "Base"`。
 
 ⚠️ **規則 (b) 的注意事項**：資料中有些寶可夢**沒有** `"Base"` 列，它們的本體形態也被寫成特定名稱，例如 Giratina `Altered Forme`、Shaymin `Land Forme`、Deoxys `Normal Forme`、龍捲雲等 `Incarnate Forme`、Pumpkaboo `Average Size`。規則 (b) 會把這些「本體形態」也當成特殊形態排除。下方以 `rule_b_possible_default` 欄位特別標出（判斷方式：該 `#` 沒有 `Base` 列，且 `Form_ID` 以 `-01` 結尾）。
 """)
@@ -275,15 +275,16 @@ md(r"""
 code(r"""
 df["is_special_form_a"] = df["Form"].str.contains("Mega|Primal", regex=True)
 df["is_special_form_b"] = df["Form"] != "Base"
+df["is_special_form"] = df["is_special_form_a"]  # 組內決定：先採用規則 (a)
 has_base = df.groupby("#")["Form"].transform(lambda s: (s == "Base").any())
 df["rule_b_possible_default"] = df["is_special_form_b"] & ~has_base & df["Form_ID"].str.endswith("-01")
 
-print(f"規則 (a) 標記筆數：{df['is_special_form_a'].sum()}")
+print(f"規則 (a) 標記筆數：{df['is_special_form_a'].sum()}（採用為 is_special_form）")
 print(f"規則 (b) 標記筆數：{df['is_special_form_b'].sum()}")
 print(f"  其中被 (b) 標記、但可能是本體形態者：{df['rule_b_possible_default'].sum()}")
 print(f"  (b) 有標記但 (a) 沒標記者：{(df['is_special_form_b'] & ~df['is_special_form_a']).sum()}")
 
-flag_cols = ["Form_ID", "#", "Name", "Form", "Type 1", "Legendary", "is_special_form_a", "is_special_form_b", "rule_b_possible_default"]
+flag_cols = ["Form_ID", "#", "Name", "Form", "Type 1", "Legendary", "is_special_form", "is_special_form_a", "is_special_form_b", "rule_b_possible_default"]
 special_list = df[df["is_special_form_b"]][flag_cols]
 special_list.to_csv(OUT / "special_form_list.csv", index=False, encoding="utf-8-sig")
 print("\n規則 (a) 名單：")
@@ -292,7 +293,7 @@ print("規則 (b) 有標記但 (a) 未標記的名單（★ = 可能為本體形
 tmp = df[df["is_special_form_b"] & ~df["is_special_form_a"]][flag_cols].copy()
 tmp["備註"] = np.where(tmp["rule_b_possible_default"], "★ 可能為本體形態", "")
 display(tmp)
-log_step("建立 is_special_form 旗標", len(df), len(df), "(a) Mega/Primal；(b) Form != Base；定義待組內確認，未刪除")
+log_step("建立 is_special_form 旗標", len(df), len(df), "is_special_form 採規則 (a) Mega/Primal；(b) Form != Base 僅供對照；未刪除")
 """)
 
 # =====================================================================
@@ -309,8 +310,10 @@ md(r"""
 | 基準 | Type 1 | 全部 800 筆形態列 |
 | S1 | Type 1+2 展開 | 雙屬性展開，每一筆形態在它所屬的每個屬性各計一次（`Type 2 == "N/A"` 只算一次） |
 | S2 | Type 1 | 排除 `Legendary == True` |
-| S3a | Type 1 | 排除特殊形態，規則 (a)：Form 含 Mega/Primal（定義待組內確認） |
-| S3b | Type 1 | 排除特殊形態，規則 (b)：Form != Base（定義待組內確認；會排除部分本體形態） |
+| S3a | Type 1 | **排除特殊形態（採用定義）**：規則 (a)，Form 含 Mega/Primal |
+| S3b | Type 1 | 對照用：規則 (b)，Form != Base（會排除部分本體形態，非採用定義） |
+
+敏感度分析 S3 以 **S3a** 為準；S3b 只作為「定義改變時結果是否穩定」的對照。
 """)
 
 code(r"""
@@ -318,8 +321,8 @@ VERSIONS = {
     "基準": dict(口徑="Type 1", 規則="全部形態列"),
     "S1": dict(口徑="Type 1+2 展開", 規則="雙屬性展開，每個屬性各計一次；Type 2=='N/A' 只算一次"),
     "S2": dict(口徑="Type 1", 規則="排除 Legendary == True"),
-    "S3a": dict(口徑="Type 1", 規則="排除 is_special_form_a（Form 含 Mega/Primal）［定義待組內確認］"),
-    "S3b": dict(口徑="Type 1", 規則="排除 is_special_form_b（Form != Base）［定義待組內確認］"),
+    "S3a": dict(口徑="Type 1", 規則="排除 is_special_form（規則 a：Form 含 Mega/Primal）［採用］"),
+    "S3b": dict(口徑="Type 1", 規則="排除 is_special_form_b（規則 b：Form != Base）［對照用］"),
 }
 
 
@@ -330,7 +333,7 @@ def make_sample(data, version):
     elif version == "S2":
         base = data[~data["Legendary"]].copy()
     elif version == "S3a":
-        base = data[~data["is_special_form_a"]].copy()
+        base = data[~data["is_special_form"]].copy()  # 採用定義（規則 a）
     elif version == "S3b":
         base = data[~data["is_special_form_b"]].copy()
     else:
@@ -436,7 +439,7 @@ print("✔ 手算與程式結果一致；夢幻 SI = 0")
 
 code(r"""
 si_cols = ["Form_ID", "#", "Name", "Form", "Type 1", "Type 2", "Legendary",
-           "is_special_form_a", "is_special_form_b", "rule_b_possible_default", "same_stats_in_dex"] + STATS + RATIO_COLS + ["SI"]
+           "is_special_form", "is_special_form_a", "is_special_form_b", "rule_b_possible_default", "same_stats_in_dex"] + STATS + RATIO_COLS + ["SI"]
 df[si_cols].to_csv(OUT / "si_per_form.csv", index=False, encoding="utf-8-sig")
 print(f"已輸出 outputs/si_per_form.csv：{len(df)} 列 × {len(si_cols)} 欄")
 """)
@@ -975,7 +978,7 @@ md(r"""
 1. 在基準版本（Type 1、800 筆形態列、ddof=0）中，各屬性的 SI 分布有差異（Kruskal–Wallis p < 0.05）。平均 SI 最高的是岩石（0.374）、鋼（0.367）、地面（0.322）、蟲（0.315）；最低的是毒（0.193）。飛行平均 0.190，但 n=4，屬樣本少，不做排名結論。
 2. 依中位數排名，鋼（0.372）高於岩石（0.336），與依平均的排名相反；岩石組有少數 SI 極高的個體（如壺壺，SI ≈ 1.226，全資料最高），使平均高於中位數。
 3. TAI 顯示 SI 較高的屬性（鋼、岩石、地面）在防禦等少數能力上明顯高於全體基準（>100），在速度、特攻等項目低於基準，這就是「能力分配不均」在屬性平均上的呈現。
-4. 四種敏感度版本（納入 Type 2、排除傳說、兩種特殊形態定義）中，岩石的平均排名都在前 2，鋼在前 3；名次會因樣本版本而互換（例如 S2 鋼第 1、S3b 幽靈升至第 2）。
+4. 三種敏感度版本（S1 納入 Type 2、S2 排除傳說、S3a 依採用定義排除 Mega／原始回歸）中，岩石與鋼的平均排名都在前 2，但名次會互換（S2 鋼第 1）。對照用的 S3b（Form != Base）中鋼降為第 3、幽靈升至第 2，顯示結果對特殊形態的定義有一定敏感度。
 5. 同一屬性內 SI 差距很大（見箱型圖、雷達圖與各屬性最高／最低個體表），屬性組的中心值不能代表每一個個體。
 
 **限制與用詞說明**：本分析只描述資料中能力值的分布，不推論遊戲的設計意圖或因果關係，也不代表實戰強弱。**資料不含實戰勝率、招式、特性或對戰使用率**。屬性相剋資訊僅列為候選補充資料，未納入計算。
@@ -983,7 +986,7 @@ md(r"""
 ## 待確認事項
 
 - 原始資料取得日期（開頭表格「____」）。
-- 特殊形態定義：規則 (a) Mega/Primal 或規則 (b) Form != Base（(b) 會排除 Altered Forme、Land Forme 等本體形態）。
+- ~~特殊形態定義~~：已決定先採用規則 (a) Mega/Primal（50 筆）；規則 (b) 保留為對照 S3b。
 - 六項能力完全相同的形態（洛托姆家電形態、超能妙喵公母等）是否合併。
 - 屬性相剋候選補充資料的來源、用途與授權。
 - 8.4「AI 使用說明」由組員自行填寫。

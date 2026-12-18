@@ -5,9 +5,9 @@
 4,重複檢查,800,800,Form_ID 重複 0、整列重複 0；# 重複 65 組為不同形態，不去重
 5,標記同編號能力相同形態,800,800,9 列加上 same_stats_in_dex 旗標，未合併
 6,Total 加總檢查,800,800,不一致 0 筆，另存 anomaly_total.csv
-7,建立 is_special_form 旗標,800,800,(a) Mega/Primal；(b) Form != Base；定義待組內確認，未刪除
+7,建立 is_special_form 旗標,800,800,is_special_form 採規則 (a) Mega/Primal；(b) Form != Base 僅供對照；未刪除
 8,計算 SI,800,800,分母 ≤ 0 的 0 列不計算
 9,S1 雙屬性展開,800,1214,雙屬性 414 筆各多計一次（全體基準仍用 800 筆原始列）
 10,S2 篩選,800,735,排除 Legendary == True
-11,S3a 篩選,800,750,排除 is_special_form_a（Form 含 Mega/Primal）［定義待組內確認］
-12,S3b 篩選,800,705,排除 is_special_form_b（Form != Base）［定義待組內確認］
+11,S3a 篩選,800,750,排除 is_special_form（規則 a：Form 含 Mega/Primal）［採用］
+12,S3b 篩選,800,705,排除 is_special_form_b（規則 b：Form != Base）［對照用］

@@ -2,5 +2,5 @@
 基準,Type 1,全部形態列,800,800,18,1
 S1,Type 1+2 展開,雙屬性展開，每個屬性各計一次；Type 2=='N/A' 只算一次,800,1214,18,0
 S2,Type 1,排除 Legendary == True,735,735,18,1
-S3a,Type 1,排除 is_special_form_a（Form 含 Mega/Primal）［定義待組內確認］,750,750,18,1
-S3b,Type 1,排除 is_special_form_b（Form != Base）［定義待組內確認］,705,705,18,1
+S3a,Type 1,排除 is_special_form（規則 a：Form 含 Mega/Primal）［採用］,750,750,18,1
+S3b,Type 1,排除 is_special_form_b（規則 b：Form != Base）［對照用］,705,705,18,1
